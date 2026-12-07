@@ -1,11 +1,11 @@
 [package]
-name = "sgsae"
+name = "play-sound-now"
 version = "0.1.0"
 edition = "2021"
 
 [lib]
-name = "sgsae"
-path = "sgsae/lib.rs"
+name = "synth"
+path = "synth/lib.rs"
 
 [[bin]]
 name = "cli"

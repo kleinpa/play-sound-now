@@ -6,7 +6,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import init, { generate } from '../../app_bindgen'
+import init, { generate } from '../../app_bindgen/app_bindgen.js'
 
 const duration = ref(2) // Default duration (seconds)
 let audioContext = null

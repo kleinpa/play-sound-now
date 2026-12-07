@@ -1,18 +1,18 @@
 load("@bazel_skylib//rules:build_test.bzl", "build_test")
 load("@npm//:defs.bzl", "npm_link_all_packages")
 load("@npm//ui:vite/package_json.bzl", vite_bin = "bin")
-load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_shared_library")
-load("@rules_rust//wasm_bindgen:defs.bzl", "rust_wasm_bindgen")
+load("@rules_rust//rust:defs.bzl", "rust_shared_library")
+load("@rules_rust_wasm_bindgen//:defs.bzl", "rust_wasm_bindgen")
 
 npm_link_all_packages(name = "node_modules")
 
 rust_shared_library(
     name = "app",
     srcs = ["app.rs"],
-    edition = "2018",
+    edition = "2021",
     deps = [
         "//synth",
-        "@rules_rust//wasm_bindgen/3rdparty:wasm_bindgen",
+        "@rules_rust_wasm_bindgen//3rdparty:wasm_bindgen",
     ],
 )
 
@@ -25,9 +25,10 @@ rust_wasm_bindgen(
 SRCS = [
     "index.html",
     "package.json",
+    "public/favicon.ico",
     "vite.config.js",
     "//ui/src",
-    ":app_bindgen"
+    ":app_bindgen",
 ]
 
 BUILD_DEPS = [

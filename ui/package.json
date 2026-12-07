@@ -1,26 +1,16 @@
 {
   "scripts": {
     "dev": "ibazel run :vite",
-    "build": "run-p type-check build-only",
-    "preview": "vite preview",
-    "build-only": "bazel build :build",
-    "type-check": "bazel test :type-check"
+    "build": "bazel build :build",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "vue": "^3.4.29",
-    "vue-router": "^5.0.0"
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
   },
   "devDependencies": {
-    "@rushstack/eslint-patch": "^1.8.0",
-    "@vitejs/plugin-vue": "^5.0.5",
-    "@vue/eslint-config-prettier": "^10.0.0",
-    "@vue/test-utils": "^2.4.6",
-    "eslint": "^9.0.0",
-    "eslint-plugin-vue": "^10.0.0",
-    "jsdom": "^26.0.0",
-    "prettier": "^3.2.5",
-    "vite": "^6.0.0",
-    "vitest": "^3.0.0"
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.1"
   },
   "type": "module",
   "pnpm": {

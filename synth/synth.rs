@@ -1,8 +1,4 @@
-use std::error::Error;
 use std::f32::consts::PI;
-use std::fmt;
-
-use crate::types::Sample;
 
 /// Generates a sine wave buffer
 ///
@@ -48,9 +44,9 @@ mod tests {
     use super::generate;
 
     #[test]
-    /// Writes to register[0] should not alter it's value
     fn test_generate() {
-        // let mut x = generate();
-        // assert_eq!(x, "hello");
+        let samples = generate();
+        assert_eq!(samples.len(), 44100 * 2);
+        assert!(samples.iter().all(|s| (-0.5001..=0.5001).contains(s)));
     }
 }

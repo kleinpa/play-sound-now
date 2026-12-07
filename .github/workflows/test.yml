@@ -1,15 +1,29 @@
 name: test
 on:
   pull_request:
+    branches:
+      - main
   push:
     branches:
       - main
-      - "renovate/*"
+      - "renovate/**"
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: bazel-contrib/setup-bazel@0.19.2
+        with:
+          bazelisk-cache: true
+          disk-cache: true
+          repository-cache: true
       - name: Run Tests
-        run: bazelisk test -c opt //...
+        run: bazel test -c opt //...
