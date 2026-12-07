@@ -1,3 +1,4 @@
+load("@aspect_bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
 load("@bazel_skylib//rules:build_test.bzl", "build_test")
 load("@npm//:defs.bzl", "npm_link_all_packages")
 load("@npm//ui:vite/package_json.bzl", vite_bin = "bin")
@@ -22,11 +23,18 @@ rust_wasm_bindgen(
     wasm_file = ":app",
 )
 
+copy_to_bin(
+    name = "static_srcs",
+    srcs = [
+        "index.html",
+        "package.json",
+        "public/favicon.ico",
+        "vite.config.js",
+    ],
+)
+
 SRCS = [
-    "index.html",
-    "package.json",
-    "public/favicon.ico",
-    "vite.config.js",
+    ":static_srcs",
     "//ui/src",
     ":app_bindgen",
 ]
@@ -44,6 +52,7 @@ vite_bin.vite(
     args = ["build"],
     chdir = package_name(),
     out_dirs = ["dist"],
+    patch_node_fs = False,
 )
 
 vite_bin.vite_binary(
@@ -54,6 +63,7 @@ vite_bin.vite_binary(
 
 build_test(
     name = "build_test",
+    size = "small",
     targets = [
         ":build",
     ],

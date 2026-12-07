@@ -1,16 +1,24 @@
-import { fileURLToPath, URL } from 'node:url'
+import { realpathSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
 
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
-// Under Bazel every input is a symlink into the execroot; preserveSymlinks
-// keeps resolved paths sandbox-relative for aspect_rules_js + Vite 8.
+// Under Bazel's processwrapper-sandbox, inputs in cwd are symlinks to execroot
+// while outputs must be written to cwd/dist. Aligning root with realpath keeps
+// HTML/chunk names relative while letting Rolldown follow pnpm symlinks.
+const root = dirname(realpathSync('index.html'))
+
 export default defineConfig({
+  root,
   plugins: [vue()],
+  build: {
+    outDir: resolve('dist'),
+    emptyOutDir: true
+  },
   resolve: {
-    preserveSymlinks: true,
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
+      '@': resolve(root, 'src')
     }
   }
 })
